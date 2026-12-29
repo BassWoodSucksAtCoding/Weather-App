@@ -71,6 +71,7 @@ body {
     font-family: "Playfair Display", serif;
 }
 
+#loading,
 #daily-weather,
 #weather-container {
     padding: 20px;

@@ -5,11 +5,15 @@ const locationInput = document.querySelector("#locationInput")
 locationInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         const location = locationInput.value;
+        const loading = document.querySelector("#loading")
+        loading.style.display = "block";
         fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=us&key=NAKJR3TQCKZYAWYUKPEDQJV73&contentType=json`)
             .then(response => {
                 return response.json()
             })
             .then(response => {
+                loading.style.display = "none";
+
                 const weatherContainer = document.querySelector('#weather-container')
                 weatherContainer.style.display = "block";
 
