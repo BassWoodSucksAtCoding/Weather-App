@@ -16,17 +16,38 @@
     --secondary-color-dark: #256633;
 }
 
+
 #locationInput {
     text-indent: 20px;
     width: 70vw;
     height: 3em;
 
-    margin-top: 20px;
+    margin-top: 10px;
 
     box-shadow: 5px 5px 2px var(--gray-very-light-transparent);
 
+    background-color: var(--div-color);
+
     border: none;
     outline: none;
+}
+
+#header {
+    height: fit-content;
+    width: 70vw;
+
+    padding: 30px 5px 10px 5px;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#header > p {
+    font-size: 13px;
+    color: var(--gray-very-light);
+    font-style: italic;
+    font-family: "Inter", sans-serif;
 }
 
 #locationInput:hover {
