@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><script defer src="main.js"></script></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<body>
+    <div id="header">
+        <h1>Weather App | Odin</h1>
+        <p>Enter the name of a location to begin</p>
+    </div>
+    <input type="text" name="locationInput" id="locationInput" placeholder="E.g. Chicago">
+    <div id="loading">
+        <h1>Loading...</h1>
+    </div>
+    <div id="weather-container">
+        <div id="weather-header">
+            <h2 id="location-text">Location: None Selected</h2>
+
+            <div id="temp-toggle">
+                <button id="celsius">°C</button>
+                <button id="fahrenheit">F</button>
+            </div>
+
+            <p id="weather-subtext">Test</p>
+            <h3 id="main-temp">27°C</h3>
+            <div id="extra-info"></div>
+        </div>
+        <div class="border"></div>
+        <table>
+            <tr>
+                <th>Humidity (%)</th>
+                <th>Windspeed (mph)</th>
+                <th>Pressure (mb)</th>
+                <th>Precipitation (in)</th>
+                <th>Cloudcover (%)</th>
+            </tr>
+            <tr id="tempTable-row">
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="daily-weather">
+        <h2>Daily Weather</h2>
+        <table>
+            <tr id="daily-weather-title">
+                <th>Date</th>
+                <th id="temperature-col">Temperature (F)</th>
+                <th>Humidity (%)</th>
+                <th>Windspeed (mph)</th>
+                <th>Conditions</th>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
