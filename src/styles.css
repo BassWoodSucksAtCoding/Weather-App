@@ -12,7 +12,7 @@
     --font-color: #ffffff;
     --font-color-transparent: #ffffff67;
     --secondary-color-light: #e5eee1;
-    --secondary-color: #318555;
+    --secondary-color: #59896e69;
     --secondary-color-dark: #256633;
 }
 
@@ -81,7 +81,7 @@ body {
     background-color: var(--div-color);
     box-shadow: 5px 5px 2px var(--gray-very-light-transparent);
 
-    display: none;
+    /* display: none; */
 }
 
 #weather-header {
@@ -97,14 +97,23 @@ body {
 
 #temp-toggle {
     grid-area: checkbox;
+    display: flex;
+    margin-left: auto;
+    box-shadow: 5px 5px 2px var(--gray-very-light-transparent);
 }
 
-#temp-toggle > span {
-    border: 1px solid var(--gray);
-    width: 1.5em;
-    height: 1.5em;
+#temp-toggle > button {
+    border: 1px dotted var(--gray-slightly-light);
+    width: 3em;
+    height: 3em;
     display: block;
     text-align: center;
+    background-color: var(--div-color);
+}
+
+#temp-toggle > button:hover {
+    background-color: var(--gray-very-light-transparent);
+    cursor: pointer;
 }
 
 #weather-header > h3 {
