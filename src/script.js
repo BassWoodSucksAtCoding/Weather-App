@@ -16,23 +16,30 @@ locationInput.addEventListener("keydown", (event) => {
 
                 const currentDay = response.days[0]
                 const mainTemp = document.querySelector("#main-temp")
-                mainTemp.textContent = `${currentDay.temp}℃`
+                mainTemp.textContent = `${currentDay.temp}°C`
 
                 const subtext = document.querySelector("#weather-subtext")
                 subtext.textContent = response.description
 
                 const extraTemp = document.querySelector("#weather-header > div")
                 const minTemp = document.createElement('p')
-                minTemp.textContent = `Min - ${currentDay.tempmin}℃`
+                minTemp.textContent = `Min - ${currentDay.tempmin}°C`
                 extraTemp.appendChild(minTemp)
 
                 const maxTemp = document.createElement('p')
-                maxTemp.textContent = `Max - ${currentDay.tempmax}℃`
+                maxTemp.textContent = `Max - ${currentDay.tempmax}°C`
                 extraTemp.appendChild(maxTemp)
 
                 const feelslike = document.createElement('p')
-                feelslike.textContent = `Feelslike Temperature - ${currentDay.feelslike}℃`
+                feelslike.textContent = `Feelslike Temperature - ${currentDay.feelslike}°C`
                 extraTemp.appendChild(feelslike)
+
+                const tempTableRow = document.querySelectorAll('#tempTable-row > td')
+                tempTableRow[0].textContent = currentDay.humidity
+                tempTableRow[1].textContent = currentDay.windspeed
+                tempTableRow[2].textContent = currentDay.pressure
+                tempTableRow[3].textContent = currentDay.dew
+                tempTableRow[4].textContent = currentDay.cloudcover
             })
     }
 });
