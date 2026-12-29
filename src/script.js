@@ -10,7 +10,8 @@ locationInput.addEventListener("keydown", (event) => {
                 return response.json()
             })
             .then(response => {
-                console.log(response)
+                const weatherContainer = document.querySelector('#weather-container')
+                weatherContainer.style.display = "block";
                 const locationHeading = document.querySelector("#location-text")
                 locationHeading.textContent = `Location: ${response.resolvedAddress}`
 
