@@ -16,11 +16,10 @@
     --secondary-color-dark: #256633;
 }
 
-
 #locationInput {
     text-indent: 20px;
-    width: 70vw;
-    height: 3em;
+    width: 90vw;
+    min-height: 3em;
 
     margin-top: 10px;
 
@@ -34,7 +33,7 @@
 
 #header {
     height: fit-content;
-    width: 70vw;
+    width: 90vw;
 
     padding: 30px 5px 10px 5px;
     
@@ -64,16 +63,18 @@ body {
     gap: 20px;
     padding: 20px;
 
-    overflow: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
     width: 100vw;
     height: 100vh;
 
     font-family: "Playfair Display", serif;
 }
 
+#daily-weather,
 #weather-container {
     padding: 20px;
-    width: 70vw;
+    width: 90vw;
     height: fit-content;
 
     background-color: var(--div-color);
@@ -144,4 +145,8 @@ table {
     width: 100%;
     border-top: 1px solid var(--gray-very-light);
     margin-top: 10px;
+}
+
+#daily-weather {
+    margin-bottom: 50px !important;
 }

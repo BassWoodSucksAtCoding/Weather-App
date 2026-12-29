@@ -12,6 +12,10 @@ locationInput.addEventListener("keydown", (event) => {
             .then(response => {
                 const weatherContainer = document.querySelector('#weather-container')
                 weatherContainer.style.display = "block";
+
+                const dailyWeather = document.querySelector('#daily-weather')
+                dailyWeather.style.display = "block";
+
                 const locationHeading = document.querySelector("#location-text")
                 locationHeading.textContent = `Location: ${response.resolvedAddress}`
 
@@ -41,6 +45,28 @@ locationInput.addEventListener("keydown", (event) => {
                 tempTableRow[2].textContent = currentDay.pressure
                 tempTableRow[3].textContent = currentDay.dew
                 tempTableRow[4].textContent = currentDay.cloudcover
+
+                const dailyWeatherTable = dailyWeather.querySelector("table > tbody")
+
+                for (let i = 0; i < response.days.length; i++) {
+                    console.log("h")
+                    const row = document.createElement('tr')
+                    dailyWeatherTable.appendChild(row)
+                    
+
+                    const day = response.days[i]
+                    row.appendChild(newColumn(day.datetime))
+                    row.appendChild(newColumn(day.temp))
+                    row.appendChild(newColumn(day.humidity))
+                    row.appendChild(newColumn(day.windspeed))
+                    row.appendChild(newColumn(day.conditions))
+                }
             })
     }
 });
+
+function newColumn(text) {
+    const column = document.createElement('td')
+    column.textContent = text
+    return column
+}
