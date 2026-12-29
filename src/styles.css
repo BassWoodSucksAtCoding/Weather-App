@@ -88,11 +88,23 @@ body {
     display: grid;
     height: fit-content;
     grid-template-areas: 
-    "location location"
-    "subtext subtext"
-    "temperature extra";
+    "location location checkbox"
+    "subtext subtext ."
+    "temperature extra .";
 
     grid-template-columns: max-content 3fr 3fr;
+}
+
+#temp-toggle {
+    grid-area: checkbox;
+}
+
+#temp-toggle > span {
+    border: 1px solid var(--gray);
+    width: 1.5em;
+    height: 1.5em;
+    display: block;
+    text-align: center;
 }
 
 #weather-header > h3 {
@@ -114,7 +126,7 @@ body {
 
 }
 
-#weather-header > div {
+#extra-info {
     grid-area: extra;
     display: flex;
     flex-direction: column;
@@ -151,3 +163,4 @@ table {
 #daily-weather {
     margin-bottom: 50px !important;
 }
+

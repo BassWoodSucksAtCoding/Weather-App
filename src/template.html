@@ -20,9 +20,18 @@
     <div id="weather-container">
         <div id="weather-header">
             <h2 id="location-text">Location: None Selected</h2>
+
+            <div id="temp-toggle">
+                <input type="radio" name="temperature" id="celsius" value="celsius">
+                <span><label for="celsius">°C</label></span>
+                <br>
+                <input type="radio" name="temperature" id="fahrenheit" value="fahrenheit">
+                <span><label for="Fahrenheit">F</label></span><br>
+            </div>
+
             <p id="weather-subtext">Test</p>
             <h3 id="main-temp">27°C</h3>
-            <div></div>
+            <div id="extra-info"></div>
         </div>
         <div class="border"></div>
         <table>
