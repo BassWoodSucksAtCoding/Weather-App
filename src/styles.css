@@ -61,24 +61,34 @@ body {
     display: grid;
     height: fit-content;
     grid-template-areas: 
-    "location location location"
-    "temperature unit ."
-    "temperature . .";
+    "location location"
+    "subtext subtext"
+    "temperature extra";
 
-    grid-template-columns: max-content 1fr 6fr;
+    grid-template-columns: max-content 3fr 3fr;
 }
 
 #weather-header > h3 {
     grid-area: temperature;
-
     font-size: 60px;
+    margin-right: 20px;
 }
 
-#weather-header > h2 {
+#location-text{
     grid-area: location;
 }
 
-#weather-header .unit {
-    grid-area: unit;
-    font-size: 30px;
+#weather-subtext {
+    font-size: 13px;
+    color: var(--gray-very-light);
+    grid-area: subtext;
+    font-style: italic;
+}
+
+#weather-header > div {
+    grid-area: extra;
+    display: flex;
+    flex-direction: column;
+    color: var(--gray-very-light);
+    font-style: italic;
 }
