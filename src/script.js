@@ -1,7 +1,7 @@
 import "./styles.css";
 import "./reset.css";
 
-const locationInput = document.querySelector("#location")
+const locationInput = document.querySelector("#locationInput")
 locationInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         const location = locationInput.value;
@@ -11,6 +11,8 @@ locationInput.addEventListener("keydown", (event) => {
             })
             .then(response => {
                 console.log(response)
+                
+                const currentDay = response.days[0]
             })
     }
 });

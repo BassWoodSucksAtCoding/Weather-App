@@ -1,3 +1,58 @@
-p {
-    color: brown;
+:root {
+    --div-color: white;
+    --background-color: green;
+
+    --gray: #171717;
+    --gray-dark: #111111;
+    --gray-very-dark: #0a0a0a;
+    --gray-slightly-light: rgba(36, 35, 35, 0.514);
+    --gray-light: #242323;
+    --gray-very-light: #999999;
+    --gray-very-light-transparent: #9999996b;
+    --font-color: #ffffff;
+    --font-color-transparent: #ffffff67;
+    --secondary-color-light: #e5eee1;
+    --secondary-color: #318555;
+    --secondary-color-dark: #256633;
+}
+
+#locationInput {
+    text-indent: 20px;
+    width: 90vw;
+    height: 3em;
+
+    margin-top: 20px;
+
+    box-shadow: 5px 5px 2px var(--gray-very-light-transparent);
+
+    border: none;
+    outline: none;
+}
+
+#locationInput:hover {
+    border: none;
+    outline: none;
+}
+
+body {
+    background-color: var(--secondary-color-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+    padding: 20px;
+
+    overflow: auto;
+    width: 100vw;
+    height: 100vh;
+}
+
+#weather-container {
+
+    width: 90vw;
+    height: 40vh;
+
+    background-color: var(--div-color);
+    box-shadow: 5px 5px 2px var(--gray-very-light-transparent);
 }
