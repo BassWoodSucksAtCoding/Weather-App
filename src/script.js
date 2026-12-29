@@ -21,13 +21,27 @@ function loadDivs(unit, location, unitGroup) {
     resetDivs()
 
     const loading = document.querySelector("#loading")
+    loading.textContent = "Loading..."
     loading.style.display = "block";
+
+    let responseSuccess = true
 
     fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=${unitGroup}&key=NAKJR3TQCKZYAWYUKPEDQJV73&contentType=json`)
         .then(response => {
-            return response.json()
+            console.log(response.status)
+            if (response.status !== 200) {
+                loading.textContent = "Error! Could not fetch data :("
+                responseSuccess = false
+                return
+            } else {
+                return response.json()
+            }
         })
         .then(response => {
+            if(!responseSuccess){
+                return
+            }
+
             loading.style.display = "none";
 
             const weatherContainer = document.querySelector('#weather-container')
@@ -37,8 +51,8 @@ function loadDivs(unit, location, unitGroup) {
             dailyWeather.style.display = "block";
 
             const locationHeading = document.querySelector("#location-text")
-            foundLocation = response.resolvedAddress
-            locationHeading.textContent = `Location: ${response.resolvedAddress}`
+            foundLocation =  String(response.resolvedAddress).charAt(0).toUpperCase() + String(response.resolvedAddress).slice(1).toLowerCase();
+            locationHeading.textContent = `Location: ${foundLocation}`
 
             const currentDay = response.days[0]
             const mainTemp = document.querySelector("#main-temp")
@@ -98,6 +112,11 @@ function resetDivs() {
     while (extraTemp.firstChild) {
         extraTemp.removeChild(extraTemp.lastChild);
     }
+
+    const weatherContainer = document.querySelector('#weather-container')
+    weatherContainer.style.display = "none";
+    
+    dailyWeather.style.display = "none";
 }
 
 const celsiusButton = document.querySelector("#celsius")
