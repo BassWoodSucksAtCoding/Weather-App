@@ -64,16 +64,17 @@ function loadDivs(unit, location, unitGroup) {
             tempTableRow[0].textContent = currentDay.humidity
             tempTableRow[1].textContent = currentDay.windspeed
             tempTableRow[2].textContent = currentDay.pressure
-            tempTableRow[3].textContent = currentDay.dew
+            tempTableRow[3].textContent = currentDay.precip
             tempTableRow[4].textContent = currentDay.cloudcover
 
             const dailyWeatherTable = dailyWeather.querySelector("table > tbody")
-            
+            const tempCol = dailyWeatherTable.querySelector("#temperature-col")
+            tempCol.textContent = `Temperature (${unit})`
 
             for (let i = 0; i < response.days.length; i++) {
                 const row = document.createElement('tr')
                 dailyWeatherTable.appendChild(row)
-                
+
 
                 const day = response.days[i]
                 row.appendChild(newColumn(day.datetime))
