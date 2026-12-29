@@ -11,8 +11,12 @@ locationInput.addEventListener("keydown", (event) => {
             })
             .then(response => {
                 console.log(response)
-                
+                const locationHeading = document.querySelector("#weather-header > h2")
+                locationHeading.textContent = `Location: ${response.resolvedAddress}\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0Timezone: ${response.timezone}`
+
                 const currentDay = response.days[0]
+                const mainTemp = document.querySelector("#main-temp")
+                mainTemp.textContent = currentDay.temp
             })
     }
 });
